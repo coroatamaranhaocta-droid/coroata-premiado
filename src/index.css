@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Outfit:wght@700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  
+  --color-sbt-red: #cc0000;
+  --color-sbt-blue: #004092;
+  --color-sbt-yellow: #f59e0b;
+  --color-brand-bg: #f3f4f6;
+  --color-brand-sidebar: #ffffff;
+  --color-brand-border: #e5e7eb;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased min-h-screen relative overflow-x-hidden;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.05) 0px, transparent 50%),
+      radial-gradient(at 50% 0%, rgba(239, 68, 68, 0.05) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.05) 0px, transparent 50%);
+  }
+}
+
+.bg-animate {
+  background: #f8fafc;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.sbt-header-gradient {
+  background: #003380;
+}
+
+.glass-panel {
+  @apply bg-white/90 backdrop-blur-md border border-white/50 shadow-[0_20px_50px_rgba(0,0,0,0.1)];
+}
+
+.colorful-border {
+  position: relative;
+  background: white;
+  border-radius: 2.5rem;
+}
+
+.colorful-border::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  z-index: -1;
+  background: linear-gradient(45deg, #ff9a00, #ff0055, #9c27b0, #0070f3);
+  border-radius: 2.7rem;
+  background-size: 400% 400%;
+  animation: border-glow 10s ease infinite;
+}
+
+@keyframes border-glow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.header-blue {
+  background: #003380;
+}
+
+.sbt-button-red {
+  @apply bg-red-600 text-white hover:bg-red-700 active:bg-red-800 transition-all font-display font-black uppercase tracking-widest shadow-lg shadow-red-500/20;
+}
+
+.sbt-shadow {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+}
+
+.prize-card {
+  @apply bg-white rounded-[2rem] border border-slate-100 shadow-xl overflow-hidden transition-all hover:shadow-2xl hover:-translate-y-1;
+}
+
+.text-shadow-lg {
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(5deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.bg-vibrant-gradient {
+  background: linear-gradient(135deg, #ff0080 0%, #7928ca 50%, #0070f3 100%);
+  background-size: 200% 200%;
+  animation: pulse-gradient 5s ease infinite;
+}
+
+@keyframes pulse-gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
