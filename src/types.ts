@@ -7,7 +7,7 @@ export interface Prize {
 
 export type GameState = 'idle' | 'spinning' | 'won';
 
-export type AppView = 'registration' | 'payment' | 'game' | 'scratch';
+export type AppView = 'registration' | 'payment' | 'game' | 'scratch' | 'bingo';
 
 export interface UserData {
   name: string;

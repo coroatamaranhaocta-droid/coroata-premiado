@@ -5,8 +5,9 @@ import { Roulette } from './components/Roulette';
 import { RegistrationScreen } from './components/RegistrationScreen';
 import { PaymentScreen } from './components/PaymentScreen';
 import { ScratchCard } from './components/ScratchCard';
+import { BingoCard } from './components/BingoCard';
 import { Prize, GameState, AppView, UserData } from './types';
-import { Coins, Trophy, RotateCcw, Wallet, LogOut, Trash2, User, Gamepad2 } from 'lucide-react';
+import { Coins, Trophy, RotateCcw, Wallet, LogOut, Trash2, User, Gamepad2, Ticket } from 'lucide-react';
 
 const PRIZES: Prize[] = [
   { id: 1, label: 'R$ 10', value: 10, color: '#004092' },
@@ -99,6 +100,21 @@ export default function App() {
     }
   };
 
+  const handleBingoWin = (amount: number, type: string) => {
+    if (amount > 0) {
+      setBalance(prev => prev + amount);
+      setUserHistory(prev => [
+        {
+          type: 'win',
+          amount,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        },
+        ...prev.slice(0, 9)
+      ]);
+      setHistory(prev => [{ user: `${userData.name || 'Você'} (Bingo)`, win: amount }, ...prev.slice(0, 4)]);
+    }
+  };
+
   return (
     <main className="min-h-screen w-full flex flex-col bg-animate relative overflow-x-hidden">
       {/* Coroatá Styled Top Header */}
@@ -119,7 +135,7 @@ export default function App() {
           </motion.button>
           <div className="flex items-center gap-3">
              <h1 className="text-white font-display text-xl md:text-2xl font-black uppercase tracking-tighter leading-none">
-               COROATÁ <span className="text-yellow-400">PREMIADO</span>
+               COROATÁ <span className="text-yellow-400">DA SORTE</span>
              </h1>
           </div>
         </div>
@@ -222,15 +238,31 @@ export default function App() {
                    </div>
                 </div>
 
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={() => setView('scratch')}
-                  className="mt-10 px-8 py-4 bg-slate-900 text-white rounded-2xl flex items-center gap-3 shadow-xl shadow-slate-900/20"
-                >
-                  <Gamepad2 className="w-5 h-5 text-yellow-400" />
-                  <span className="text-xs font-black uppercase tracking-widest">Jogar Raspadinha (Extra)</span>
-                </motion.button>
+                <div className="mt-8 pt-6 border-t border-slate-100 w-full flex flex-col items-center">
+                   <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-4">SALA DE JOGOS EXTRAS</p>
+                   <div className="flex flex-wrap gap-4 justify-center w-full">
+                      <motion.button
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        onClick={() => setView('scratch')}
+                        className="px-6 py-3.5 bg-slate-900 hover:bg-slate-800 text-white rounded-2xl flex items-center gap-3 shadow-xl shadow-slate-900/10 text-xs font-black uppercase tracking-widest"
+                      >
+                        <Gamepad2 className="w-4 h-4 text-yellow-400" />
+                        <span>Raspar Bilhete</span>
+                      </motion.button>
+
+                      <motion.button
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        onClick={() => setView('bingo')}
+                        className="px-6 py-3.5 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl flex items-center gap-3 shadow-xl shadow-blue-600/20 text-xs font-black uppercase tracking-widest relative overflow-hidden group"
+                      >
+                        <Ticket className="w-4 h-4 text-yellow-300 animate-pulse" />
+                        <span>Bingo da Sorte</span>
+                        <span className="absolute -top-1 -right-3 bg-red-500 text-[8px] font-black px-2 py-0.5 rounded-full text-white rotate-12 scale-90">NOVO</span>
+                      </motion.button>
+                   </div>
+                </div>
               </div>
 
               {/* Sidebar: Dashboard & History */}
@@ -347,11 +379,18 @@ export default function App() {
               onBack={() => setView('game')} 
             />
           )}
+
+          {view === 'bingo' && (
+            <BingoCard 
+              onWin={handleBingoWin} 
+              onBack={() => setView('game')} 
+            />
+          )}
         </AnimatePresence>
       </div>
 
       <footer className="w-full py-6 text-center text-slate-400 border-t border-slate-200">
-         <p className="text-[10px] font-bold uppercase tracking-widest">Coroatá Premiado © 2026 - Todos os direitos reservados</p>
+         <p className="text-[10px] font-bold uppercase tracking-widest">Coroatá da Sorte © 2026 - Todos os direitos reservados</p>
       </footer>
     </main>
 
